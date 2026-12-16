@@ -50,6 +50,22 @@ input,select,textarea{border-color:#2c2c2c;border-radius:10px;background:#0d0d0d
 #pv .tots .b td{background:#efefef!important;font-weight:bold;padding:8px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}#pv .tots .b td.r{font-size:12pt}
 #pv .en{font-weight:normal;color:#9a9a9a!important;font-size:.82em;letter-spacing:0;text-transform:none}#pv .en.d{display:block;font-size:8pt;margin-top:1px}#pv .en.big{display:block;text-align:right;font-size:10pt;margin:-4px 0 8px}#pv .en.sm{font-size:8pt}#pv .tots .bd td{font-weight:bold}#pv .tots{width:340px;flex:none}#pv .pt{display:flex;gap:18px;align-items:flex-start}#pv .pt>.pay{flex:1;margin-top:14px!important}#pv .tots td:first-child{white-space:nowrap}#pv .it td{vertical-align:top}#pv .lb .en{font-size:6.5pt}#pv th .en{color:#bbb!important;font-size:7pt}
 #pv .pay{margin-top:16px;border:0!important;padding:0!important}#pv .ft{margin-top:12px;break-inside:avoid;text-align:center;border-top:1px solid #d9d9d9;padding-top:8px}#pv .ft small{font-size:7pt;color:#6b6b6b!important}}
+
+/* v15: colour swatches, invoice filters, private profit card */
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.sw button{background:#0d0d0d;border:1px solid #2c2c2c;border-radius:10px;color:#ddd;padding:8px 4px 7px;min-height:74px;font-size:12px;font-weight:600;line-height:1.2}
+.sw button i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 6px;border:1px solid #444}
+.sw button.on{border:2px solid #fff;background:#1c1c1c;color:#fff}
+.sw button small{display:block;color:#8a8a8a;font-weight:500;font-size:10px}
+.fchip{display:flex;gap:6px;margin:8px 0 10px}.fchip button{flex:1;min-height:40px;font-size:13px;background:#0d0d0d;color:#bbb;border:1px solid #2c2c2c;border-radius:20px;padding:6px 2px}
+.fchip button.on{background:#fff;color:#000;font-weight:700}
+.owing{display:flex;justify-content:space-between;align-items:center;background:#2a1f05;border:1px solid #5a4210;color:#ffcf70;border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.owing b{font-size:20px;color:#ffcf70}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#ccc;padding:3px 0}.kv b{color:#fff}.mut{color:#8a8a8a;font-size:12px}
+.mg{display:flex;gap:6px;margin-top:8px}.mg button{flex:1;min-height:40px;font-size:13px;border-radius:8px;background:#0d0d0d;color:#ccc;border:1px solid #2c2c2c}
+.mg button.on{background:#1a7f37;color:#fff;border-color:#1a7f37;font-weight:700}
+.pbar{height:12px;background:#0d0d0d;border:1px solid #2c2c2c;border-radius:7px;overflow:hidden;margin:8px 0 4px}.pbar i{display:block;height:100%;background:#3fb950}
+.mgmin{background:none;border:0;padding:0;min-height:0;font-size:14px;color:#fff;text-align:right}
 </style><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VINYL WORKS">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"></head><body>
 <div class="hd"><img src="logo_white.png" alt="FORGED Design graphique"><div class="ap"><b>VINYL WORKS</b>CAD · NO TAX</div></div>
@@ -57,10 +73,11 @@ input,select,textarea{border-color:#2c2c2c;border-radius:10px;background:#0d0d0d
 <div id="QQ">
 <div class="card"><b>DECAL</b>
 <label>Vinyl</label><div class="chip" id="qq_t"><button data-v="matte" onclick="qt(this)">Matte</button><button data-v="gloss" class="on" onclick="qt(this)">Gloss</button><button data-v="refl" onclick="qt(this)">Reflective</button></div>
-<label>Colour</label><select id="qq_c" onchange="qu()"></select>
+<label>Colour</label><div class="sw" id="qq_sw" role="group" aria-label="Colour"></div><select id="qq_c" onchange="qu()" hidden style="display:none"></select>
 <div class="row"><div><label>Width"</label><input id="qq_w" type="number" inputmode="decimal" oninput="qu()"></div><div><label>Height"</label><input id="qq_h" type="number" inputmode="decimal" oninput="qu()"></div><div><label>Qty</label><input id="qq_q" type="number" inputmode="numeric" min="1" value="1" oninput="qu()"></div></div>
 <div class="tog"><input type="checkbox" id="qq_i" onchange="qu()"> Install ($10 per 10")</div>
 <div id="qq_p"></div></div>
+<div class="card" id="mgcard"><b>🔒 YOUR PROFIT (only you see this)</b><div id="mgb"></div></div>
 <div class="card"><b>CUSTOMER</b><label>Name</label><input id="qq_n" autocomplete="off" oninput="qu()"><label>Email</label><input id="qq_e" type="email" autocomplete="off" oninput="qu()"><div id="xs_q"><details id="xd" class="xd"><summary>More customer details</summary>
 <label>Company name</label><input id="x_co" autocomplete="off">
 <label>Phone</label><input id="x_ph" type="tel" autocomplete="off">
@@ -98,12 +115,13 @@ input,select,textarea{border-color:#2c2c2c;border-radius:10px;background:#0d0d0d
 <div class="card" id="qacts"><b>QUOTE</b><div class="acts"><button class="pay" onclick="saveQuote()">💾 Save quote</button><button class="sec" onclick="shareQuote()">🔗 Share link</button><button class="pay" onclick="saveInv()">🧾 Save invoice</button><button class="sec" onclick="tab('i')">📂 Invoices</button><button id="jcb" class="pay" style="grid-column:1/-1;display:none;background:#1a7f37;color:#fff;font-size:18px;font-weight:bold;min-height:56px" onclick="jobDone()">✅ JOB COMPLETED</button><button id="jpb" class="pay" style="grid-column:1/-1;display:none;background:#0b5cad;color:#fff;font-size:16px;font-weight:bold;min-height:56px" onclick="jobPaid()">✅ COMPLETED &amp; PAID</button><div id="invst" class="hint" style="grid-column:1/-1"></div><div class="seg" style="grid-column:1/-1"><button id="k_q" class="on" onclick="setKind('q')">Quote</button><button id="k_i" onclick="setKind('i')">Invoice</button></div><button class="sec" onclick="pdfQuote()">📄 Print</button><button class="pay" onclick="savePdf()">⬇️ Save PDF</button><button class="sec" onclick="newQuote()">＋ New</button></div>
 <details style="margin-top:8px"><summary>Saved quotes (<span id="scount">0</span>)</summary><div id="saved"></div></details></div>
 <div class="card"><details><summary>🔒 Material & profit</summary><div id="prof"></div></details></div>
+<div class="card" id="mgcardf"><b>🔒 YOUR PROFIT (only you see this)</b><div id="mgbf"></div></div>
 </div>
-<div id="INV" style="display:none"><div class="card"><b>INVOICES</b><div id="invl"></div></div></div>
+<div id="INV" style="display:none"><div class="card"><b>INVOICES</b><div id="invhead"></div><div id="invl"></div></div></div>
 <div class="bar"><div class="tot"><small>TOTAL</small><span id="total">$0</span></div><button class="copy" onclick="copyQuote()">Copy quote</button></div>
 <script>
 /*CALC-START*/
-const VINYL={"matte black":{t:"std",c:4.36/36},"matte white":{t:"std",c:4.36/36},"gloss black":{t:"std",c:4.36/36},"gloss white":{t:"std",c:4.36/36},"reflective white":{t:"refl",c:27.23/36},"reflective black":{t:"refl",c:33.58/36},"yellow 021":{t:"std",c:4.91/36},"king blue 049":{t:"std",c:4.25/36},"silver grey 090":{t:"std",c:4.25/36},"red 032":{t:"std",c:4.91/36}};
+const VINYL={"matte black":{t:"std",c:4.58/36},"matte white":{t:"std",c:4.58/36},"gloss black":{t:"std",c:4.58/36},"gloss white":{t:"std",c:4.58/36},"reflective white":{t:"refl",c:28.59/36},"reflective black":{t:"refl",c:35.26/36},"yellow 021":{t:"std",c:5.16/36},"king blue 049":{t:"std",c:4.46/36},"silver grey 090":{t:"std",c:4.46/36},"red 032":{t:"std",c:5.16/36}};
 function billable(w,h){const L=Math.max(+w||0,+h||0);return L<=0?0:Math.ceil(L/10-1e-9)*10;}
 function calcLine(d){const q=Math.max(0,Math.floor(+d.qty||0)),L=billable(d.w,d.h),v=VINYL[d.vinyl];const u=L/10;
  const vinyl=u*(v.t==="refl"?30:20)*q,install=d.install?u*10*q:0;const hrs=L>=100?1.5:L>=50?1:0,labour=hrs*30*q;
@@ -115,8 +133,8 @@ function calcQuote(lines,time){time=time||{};const r=lines.map(calcLine);const t
  const total=r.reduce((s,x)=>s+x.total,0)+design,mat=byColour(lines),material=mat.total;
  const vinylSub=r.reduce((s,x)=>s+x.vinyl,0),labourSub=r.reduce((s,x)=>s+x.install+x.labour,0)+design;
  return {times,mat,lines:r,design,vinylSub,labourSub,total,material,profit:total-material};}
-const SQFT={"matte black":4.36/6,"matte white":4.36/6,"gloss black":4.36/6,"gloss white":4.36/6,"reflective white":27.23/6,"reflective black":33.58/6,"yellow 021":4.91/6,"king blue 049":4.25/6,"silver grey 090":4.25/6,"red 032":4.91/6};
-const TAPE=222.59/100/6;
+const SQFT={"matte black":4.58/6,"matte white":4.58/6,"gloss black":4.58/6,"gloss white":4.58/6,"reflective white":28.59/6,"reflective black":35.26/6,"yellow 021":5.16/6,"king blue 049":4.46/6,"silver grey 090":4.46/6,"red 032":5.16/6};
+const TAPE=233.70/100/6;
 function byColour(lines){const o={};lines.forEach(d=>{const w=+d.w||0,h=+d.h||0,q=Math.max(0,Math.floor(+d.qty||0));if(!(w>0&&h>0&&q))return;o[d.vinyl]=(o[d.vinyl]||0)+(w+10)*(h+10)*q/144;});
  const rows=Object.keys(o).map(k=>({colour:k,sqft:o[k],rate:SQFT[k],cost:o[k]*SQFT[k]}));const sqft=rows.reduce((s,x)=>s+x.sqft,0),cost=rows.reduce((s,x)=>s+x.cost,0),tape=sqft*TAPE;
  return {rows,sqft,cost,tape,total:cost+tape};}
@@ -144,7 +162,7 @@ function upd(){const r=q(),{V,B}=parts(r),row=(a,b)=>`<div class="line"><span>${
  h+=`<div class="line" style="margin-top:8px;font-size:18px"><b>TOTAL</b><b>${m(r.total)}</b></div>`;}
  $("bd").innerHTML=h||'<div class="line">Enter a size to start</div>';$("total").textContent=m(r.total);
  $("prof").innerHTML=`<div class="line" style="color:var(--ac)"><b>VINYL BY COLOUR</b> <span style="color:#888">(+5" all sides)</span></div>`+colHtml()+`<div class="line" style="margin-top:8px"><span>Quote total</span><span>${m(r.total)}</span></div><div class="line"><b>Profit</b><b>${m(r.profit)}</b></div>`;
- const c=byColour(L);$("colcard").style.display=c.rows.length>1?"":"none";$("col").innerHTML=colHtml();}
+ const c=byColour(L);$("colcard").style.display=c.rows.length>1?"":"none";$("col").innerHTML=colHtml();drawProfit();}
 function colHtml(){const c=byColour(L);if(!c.rows.length)return '<div class="line">No vinyl yet</div>';
  return c.rows.map(x=>`<div class="line"><span>${x.colour}: ${x.sqft.toFixed(2)} sq ft (padded) × $${x.rate.toFixed(2)}/sq ft</span><span>$${x.cost.toFixed(2)}</span></div>`).join("")+`<div class="line"><span>Application tape (AT65): ${c.sqft.toFixed(2)} sq ft × $${TAPE.toFixed(3)}/sq ft</span><span>$${c.tape.toFixed(2)}</span></div><div class="line"><b>Total material</b><b>$${c.total.toFixed(2)}</b></div>`;}
 window.copyQuote=()=>{const r=q(),{V,B}=parts(r);let t="FORGED GRAPHIC DESIGN – Quote\n\nVINYL\n"+V.map(x=>`• ${x[0]}: ${m(x[1])}`).join("\n")+`\nVinyl subtotal: ${m(r.vinylSub)}\n\nLABOUR\n`+(B.length?B.map(x=>`• ${x[0]}: ${m(x[1])}`).join("\n"):"• Included: $0")+`\nLabour subtotal: ${m(r.labourSub)}\n\nTOTAL: ${m(r.total)} CAD`+(()=>{const T=terms(),p=Math.min(T.dep,r.total);return (p>0?`\nDeposit / Acompte: ${m(p)}\nBalance / Solde: ${m(r.total-p)}`:"")+`\nTerms / Conditions: `+(T.custom?T.fr:`${T.en} / ${T.fr}`);})()+`\n\nHow would you like to pay, e-transfer or cash? Please send your full name and email or address.`;
@@ -234,14 +252,14 @@ let fs=null,qx=null,cur="";window.tab=t=>{if(cur==="f"&&t!=="f")fs=state();if(cu
 const chip=(id,el)=>{[...$(id).children].forEach(b=>b.classList.toggle("on",b===el));};
 window.qt=el=>{chip("qq_t",el);qT=el.dataset.v;qcol();qu();};
 window.qp=el=>{chip("qq_pm",el);qPM=el.dataset.v;qu();};
-function qcol(){const v=$("qq_c").value;$("qq_c").innerHTML=QC[qT].map(k=>`<option value="${k}">${k}</option>`).join("");if(QC[qT].includes(v))$("qq_c").value=v;}
+function qcol(){const v=$("qq_c").value;$("qq_c").innerHTML=QC[qT].map(k=>`<option value="${k}">${k}</option>`).join("");if(QC[qT].includes(v))$("qq_c").value=v;if($("qq_sw"))drawSw();}
 function qsync(){L=[{w:$("qq_w").value,h:$("qq_h").value,qty:$("qq_q").value||1,vinyl:$("qq_c").value,install:false}];$("inst_all").checked=$("qq_i").checked;
  TIME_KEYS.forEach(([k])=>$("t_"+k).value=0);$("c_name").value=$("qq_n").value;$("c_contact").value=$("qq_e").value;
  $("d_tm").value=$("qq_tm").value;$("d_tc").value=$("qq_tc").value;$("d_pm").value=qPM;tmUI();pmUI();}
 window.qu=()=>{$("qq_tc").style.display=$("qq_tm").value==="custom"?"":"none";const c=qPM==="cash";$("qq_f").disabled=c;$("qq_f2").disabled=c;$("qq_f3").disabled=c;$("qq_cn").style.display=c?"":"none";
  qsync();const r=q(),x=r.lines[0];let h="";
  if(x&&x.L){h=`<div class="qq-price"><span>${x.q}× ${x.L}" billed · vinyl</span><span>${m(x.vinyl)}</span></div>`+(x.install?`<div class="qq-price"><span>Install</span><span>${m(x.install)}</span></div>`:"")+(x.labour?`<div class="qq-price"><span>Labour ${x.hrs} h</span><span>${m(x.labour)}</span></div>`:"")+(x.confirm?'<div class="note">⚠ above 100": confirm price</div>':"");}
- $("qq_p").innerHTML=`<div class="qq-price" style="margin-top:10px;border-top:1px solid var(--ln);padding-top:10px"><span>TOTAL</span><span class="qq-big">${m(r.total)}</span></div>`+h;$("total").textContent=m(r.total);};
+ $("qq_p").innerHTML=`<div class="qq-price" style="margin-top:10px;border-top:1px solid var(--ln);padding-top:10px"><span>TOTAL</span><span class="qq-big">${m(r.total)}</span></div>`+h;$("total").textContent=m(r.total);drawProfit();};
 window.qCopy=()=>{qsync();copyQuote();};
 window.qPdf=k=>{if(k==="i"&&qPM==="cash")return alert("Cash: no invoice.");qsync();curId=null;setKind(k);pdfQuote();setKind("q");};
 const CK="vw_confirmed",getC=()=>{try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return []}};
@@ -257,6 +275,29 @@ window.qConfirm=async()=>{qsync();const r=q(),x=r.lines[0],T=terms();if(!x||!x.L
  const u=localStorage.getItem("vw_hook");let msg="Confirmed ✅ (saved locally)";
  if(u){try{await fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});rec.synced=true;msg="Confirmed ✅ sent to Google Sheet";}catch(e){msg="Confirmed ✅ saved locally, send failed";}}
  localStorage.setItem(CK,JSON.stringify(a));drawC();curNo=null;curIno=null;alert(msg+"\n"+qn+(ino?" · "+ino:""));};
+/* ---- v15: COLOUR SWATCHES (Quick Quote) ---- */
+const SWC={"matte black":"#1b1b1b","matte white":"#f2f2f2","gloss black":"#050505","gloss white":"#ffffff","yellow 021":"#ffd400","king blue 049":"#123a8c","silver grey 090":"#a7a9ac","red 032":"#d2232a","reflective white":"#e9ecef","reflective black":"#2b2f33"};
+window.qsw=k=>{$("qq_c").value=k;drawSw();qu();};
+function drawSw(){const sel=$("qq_c"),opts=QC[qT]||[...sel.options].map(o=>o.value);$("qq_sw").innerHTML=opts.map(k=>{const refl=k.startsWith("reflective");const bg=refl?"linear-gradient(135deg,"+(SWC[k]||"#ccc")+" 0%,#fff 45%,"+(SWC[k]||"#ccc")+" 55%,#bbb 100%)":(SWC[k]||"#888");return `<button type="button" class="${k===sel.value?"on":""}" data-c="${k}" aria-pressed="${k===sel.value}" onclick="qsw('${k}')"><i style="background:${bg}"></i>${k}${refl?"<small>reflective</small>":""}</button>`;}).join("");}
+$("qq_c").style.display="none";drawSw();
+
+/* ---- v15: PRIVATE PROFIT CARD ---- */
+const PK_T="vw_target_margin",PK_M="vw_min_job";
+let pTgt=[50,60,70].includes(+localStorage.getItem(PK_T))?+localStorage.getItem(PK_T):60;
+window.pSetTgt=t=>{if(![50,60,70].includes(+t))return;pTgt=+t;localStorage.setItem(PK_T,pTgt);drawProfit();};
+window.pSetMin=()=>{const cur=localStorage.getItem(PK_M)||"";const v=prompt("Minimum job charge in $ (leave empty to clear):",cur);if(v===null)return;const n=parseFloat(String(v).replace(/[^0-9.]/g,""));if(v.trim()===""||!(n>0))localStorage.removeItem(PK_M);else localStorage.setItem(PK_M,String(Math.round(n*100)/100));drawProfit();};
+const p2=n=>"$"+(+n||0).toFixed(2);
+function profitHtml(r,lines){const total=r.total,mat=byColour(lines).total,profit=total-mat,margin=total>0?profit/total*100:0;
+ const minv=Math.max(0,+localStorage.getItem(PK_M)||0),need=Math.max(mat/(1-pTgt/100),minv),low=Math.ceil(need*100-1e-9)/100;
+ const mg=Math.round(margin),col=total<=0?"#fff":margin>=pTgt?"#3fb950":"#ff6b6b";
+ let note="";
+ if(total<=0)note="Enter a size to see your profit.";
+ else if(margin<pTgt-1e-9)note=`⚠️ Below your ${pTgt}% target. Raise the price to ${p2(low)} to reach it.`;
+ else if(total<low-1e-9)note=`✅ This quote meets your ${pTgt}% target.`;
+ else note=`✅ This quote meets your ${pTgt}% target.`;
+ if(total>0&&minv>0&&total<minv)note+=` ⚠️ Under your ${p2(minv)} minimum job charge.`;
+ return `<div class="kv"><span>Customer price</span><b>${p2(total)}</b></div><div class="kv"><span>Vinyl + tape cost (padded)</span><b>${p2(mat)}</b></div><div class="kv"><span>Profit</span><b style="color:${col}">${p2(profit)} · ${mg}% margin</b></div><div class="pbar"><i style="width:${Math.max(0,Math.min(100,margin)).toFixed(0)}%;background:${margin>=pTgt?"#3fb950":"#ffb020"}"></i></div><div class="mut">Target margin</div><div class="mg">${[50,60,70].map(t=>`<button type="button" class="${t===pTgt?"on":""}" onclick="pSetTgt(${t})">${t}%</button>`).join("")}</div><div class="kv" style="margin-top:8px"><span>Lowest price for a ${pTgt}% margin${minv>0&&minv>mat/(1-pTgt/100)?" (minimum job charge)":""}</span><b>${total>0||mat>0||minv>0?p2(low):"—"}</b></div><div class="kv"><span>Minimum job charge</span><button type="button" class="mgmin" onclick="pSetMin()"><b>${minv>0?p2(minv):'<span style="color:#8a8a8a">not set · tap to set</span>'}</b></button></div><div class="hint" style="margin-top:6px">${note} Never shown on the customer's quote or PDF.</div>`;}
+function drawProfit(){try{const onQ=cur==="q"||!cur;const r=onQ?(qsync(),q()):q();const h=profitHtml(r,L);if($("mgb"))$("mgb").innerHTML=h;if($("mgbf"))$("mgbf").innerHTML=h;}catch(e){}}
 $("st_u").value=localStorage.getItem("vw_hook")||"";$("st_k").value=localStorage.getItem("vw_tok")||"";qcol();drawC();
 
 /* ---- SAVED INVOICES ---- */
@@ -272,7 +313,17 @@ window.saveInv=()=>{if($("d_pm").value==="cash")return alert("Cash: no invoice."
 window.openInv=id=>{const x=getI().find(y=>y.id===id);if(!x)return;const tq=x.tab==="q";tab(tq?"q":"f");load(x.s);if(tq){const d=x.s.l[0]||{},c=x.s.c,dd=x.s.d||{};qT=Object.keys(QC).find(k=>QC[k].includes(d.vinyl))||"gloss";chip("qq_t",[...$("qq_t").children].find(b=>b.dataset.v===qT));qcol();$("qq_c").value=d.vinyl;$("qq_w").value=d.w;$("qq_h").value=d.h;$("qq_q").value=d.qty||1;$("qq_i").checked=!!x.s.ia;$("qq_n").value=c.n||"";$("qq_e").value=c.ct||"";$("qq_tm").value=dd.tm||$("qq_tm").value;$("qq_tc").value=dd.tc||"";qPM=dd.pm||"interac";chip("qq_pm",[...$("qq_pm").children].find(b=>b.dataset.v===qPM));xset(c);qu();}curId=null;curNo=null;curIno=x.ino;curInv=id;setKind("i");invUI();scrollTo(0,document.body.scrollHeight);};
 window.paidInv=(id,v)=>{const a=getI(),x=a.find(y=>y.id===id);if(!x)return;x.paid=v;x.paidDate=v?Date.now():null;putI(a);drawInv();};
 window.delInv=id=>{if(!confirm("Delete this invoice?"))return;putI(getI().filter(y=>y.id!==id));drawInv();};
-function drawInv(){const a=getI();$("invl").innerHTML=a.map(x=>`<div class="sq"><div class="i" onclick="openInv('${x.id}')" style="cursor:pointer"><b>${esc(x.ino)}</b> · ${esc(x.client.co||x.client.n||"—")} · ${m(x.total)}<small>${ymd2(x.created)} · <b style="color:${x.status==="Open"?"#d29922":"#3fb950"}">${x.status}${x.completed?" "+ymd2(x.completed):""}</b>${x.paid?' · <b style="color:#3fb950">PAID</b>':""}</small></div><label style="font-size:13px;display:flex;align-items:center;gap:4px;margin:0"><input type="checkbox" ${x.paid?"checked":""} onchange="paidInv('${x.id}',this.checked)" style="width:auto">Paid</label><button class="sec" onclick="openInv('${x.id}')">Open</button><button class="sec" onclick="delInv('${x.id}')">✕</button></div>`).join("")||'<div class="line">No saved invoices yet. Save one from Quick or Full quote.</div>';}
+let invF="all";window.invFilter=f=>{invF=f;drawInv();};
+const owedOf=x=>Math.max(0,(+x.total||0)-(+x.deposit||0));
+const ageDays=ts=>{const a=new Date(ts),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.max(0,Math.round((b-a)/864e5));};
+function drawInv(){const a=getI().filter(x=>x&&typeof x==="object");const un=a.filter(x=>!x.paid),pd=a.filter(x=>x.paid),op=a.filter(x=>x.status==="Open");
+ const owed=un.reduce((t,x)=>t+owedOf(x),0);
+ const fb=(k,n,c)=>`<button type="button" class="${invF===k?"on":""}" onclick="invFilter('${k}')">${n} (${c})</button>`;
+ $("invhead").innerHTML=a.length?`<div class="owing"><span>💸 Owed to you · ${un.length} unpaid</span><b>${m(owed)}</b></div><div class="fchip">${fb("all","All",a.length)}${fb("unpaid","Unpaid",un.length)}${fb("paid","Paid",pd.length)}${fb("open","Open jobs",op.length)}</div><div style="display:flex;justify-content:flex-end;margin-bottom:6px"><span class="mut">${invF==="paid"?"Sort: newest first":"Sort: oldest unpaid first"}</span></div>`:"";
+ let list=invF==="unpaid"?un:invF==="paid"?pd:invF==="open"?op:a;
+ const byNew=(x,y)=>(y.created||0)-(x.created||0),byOld=(x,y)=>(x.created||0)-(y.created||0);
+ list=invF==="paid"?[...list].sort(byNew):[...list].sort((x,y)=>(!!x.paid-!!y.paid)||(x.paid?byNew(x,y):byOld(x,y)));
+ $("invl").innerHTML=list.map(x=>{const c=x.client||{},ag=x.paid?"":` · <b style="color:#ff6b6b">unpaid ${(()=>{const d=ageDays(x.created);return d===0?"today":d+(d===1?" day":" days");})()}</b>`;return `<div class="sq"><div class="i" onclick="openInv('${x.id}')" style="cursor:pointer"><b>${esc(x.ino)}</b> · ${esc(c.co||c.n||"—")} · ${m(x.total)}<small>${ymd2(x.created)} · <b style="color:${x.status==="Open"?"#d29922":"#3fb950"}">${esc(x.status||"")}${x.completed?" "+ymd2(x.completed):""}</b>${x.paid?' · <b style="color:#3fb950">PAID</b>':ag}</small></div><label style="font-size:13px;display:flex;align-items:center;gap:4px;margin:0"><input type="checkbox" ${x.paid?"checked":""} onchange="paidInv('${x.id}',this.checked)" style="width:auto">Paid</label><button class="sec" onclick="openInv('${x.id}')">Open</button><button class="sec" onclick="delInv('${x.id}')">✕</button></div>`;}).join("")||(a.length?'<div class="line">Nothing in this filter.</div>':'<div class="line">No saved invoices yet. Save one from Quick or Full quote.</div>');}
 const M2=n=>"$"+(+n||0).toFixed(2);
 function jobMail(x){const r=q(),{V,B}=items(r),c=x.client,T=terms(),dep=Math.min(T.dep,r.total),who=c.co||c.n||"—";
  const ad=[c.bs,[c.bc,c.bp].filter(Boolean).join(", "),c.bz].map(v=>(v||"").trim()).filter(Boolean).join(", ");
