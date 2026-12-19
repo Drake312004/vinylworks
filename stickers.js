@@ -1,12 +1,12 @@
 /* VINYL WORKS — customer-facing custom sticker estimator.
-   Sell prices only (Dec 16, 2026 CAD list). No tax. No internal costs. */
+   Sell prices only (Dec 18, 2026 CAD list). No tax. No internal costs. */
 (function (root) {
   const TIERS = [10, 25, 50, 100, 250, 500];
   const PACK = {
-    2: [25, 30, 45, 60, 120, 200],
-    3: [25, 40, 60, 90, 210, 420],
-    4: [30, 50, 80, 135, 330, 660],
-    5: [35, 60, 105, 205, 510, 1020]
+    2: [25, 30, 45, 60, 125, 245],
+    3: [25, 40, 60, 105, 265, 525],
+    4: [30, 50, 85, 165, 415, 825],
+    5: [35, 65, 130, 255, 635, 1270]
   };
   const STD = [2, 3, 4, 5];
   const ORDER_MIN = 25;
