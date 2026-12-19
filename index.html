@@ -66,10 +66,61 @@ input,select,textarea{border-color:#2c2c2c;border-radius:10px;background:#0d0d0d
 .mg button.on{background:#1a7f37;color:#fff;border-color:#1a7f37;font-weight:700}
 .pbar{height:12px;background:#0d0d0d;border:1px solid #2c2c2c;border-radius:7px;overflow:hidden;margin:8px 0 4px}.pbar i{display:block;height:100%;background:#3fb950}
 .mgmin{background:none;border:0;padding:0;min-height:0;font-size:14px;color:#fff;text-align:right}
+
+/* v16: customer Stickers tab */
+.tabs button{font-size:clamp(11px,3.1vw,15px);padding:0 2px}
+.st-intro details{margin:0}.st-intro summary{font-size:15px;min-height:40px}
+.st-intro p{margin:8px 0 0;font-size:14px;color:#ccc;line-height:1.45}
+.st-intro ol{margin:8px 0 0;padding-left:18px;color:#ccc;font-size:14px}
+.st-intro li{margin:4px 0}
+.st-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st-head .rm{float:none}
+.st-drop{border:1px dashed #444;border-radius:12px;padding:12px;text-align:center;background:#0d0d0d;margin:8px 0}
+.st-drop.drag{border-color:#fff;background:#1a1a1a}
+.st-up{width:100%}
+.st-fn{margin-top:8px;font-size:13px;color:#ddd;word-break:break-all}
+.st-err{margin-top:8px;color:#ff8a8a;font-size:13px;text-align:left}
+.st-stage{margin:10px 0 6px}
+.st-board{background:#0d0d0d;border:1px solid #2c2c2c;border-radius:14px;padding:10px 10px 12px}
+.st-preview-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:160px}
+.st-measure{display:flex;align-items:stretch;gap:6px;flex:none}
+.st-art-col{display:flex;flex-direction:column;align-items:stretch;flex:none}
+.st-art{position:relative;display:flex;align-items:center;justify-content:center;flex:none;background-color:#1a1a1a;background-image:linear-gradient(45deg,#2a2a2a 25%,transparent 25%),linear-gradient(-45deg,#2a2a2a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2a2a2a 75%),linear-gradient(-45deg,transparent 75%,#2a2a2a 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;border-radius:4px;box-shadow:0 0 0 1px #666,0 0 0 3px rgba(255,255,255,.12)}
+.st-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px rgba(255,255,255,.7))}
+.st-ph{color:#888;font-size:13px;text-align:center;padding:8px}
+.st-ruler-h{display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid #888;position:relative;height:18px;margin-bottom:6px}
+.st-ruler-h span,.st-ruler-v span{font-size:11px;color:#ddd;letter-spacing:.4px}
+.st-ruler-v{width:22px;border-left:1px solid #888;display:flex;align-items:center;justify-content:center;flex:none}
+.st-ruler-v span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.st-cardref{border:1.5px dashed #bbb;border-radius:8px;display:flex;align-items:flex-end;justify-content:center;color:#bbb;font-size:10px;letter-spacing:1px;text-transform:uppercase;flex:none}
+.st-scalebar{display:flex;align-items:center;gap:8px;margin-top:10px;color:#aaa;font-size:11px}
+.st-scalebar i{display:block;height:8px;border-left:2px solid #fff;border-right:2px solid #fff;border-bottom:2px solid #fff}
+.st-dpi{border-radius:10px;padding:8px 10px;font-size:13px;margin:6px 0 4px}
+.st-dpi.crisp{background:#0f2a18;border:1px solid #1a7f37;color:#7ee2a0}
+.st-dpi.good{background:#1d2a12;border:1px solid #3d6b1f;color:#c6e48b}
+.st-dpi.low{background:#2a1f05;border:1px solid #5a4210;color:#ffcf70}
+.st-sizes{margin-top:4px}
+.st-sizes button{min-width:58px;flex:1 1 58px;font-size:13px;padding:0 4px}
+.st-meas{margin-top:8px;font-size:20px;font-weight:800;letter-spacing:.3px}
+.st-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.st-tier{background:#0d0d0d;border:1px solid #2c2c2c;border-radius:10px;color:#ddd;padding:8px 4px;min-height:78px;font-size:12px;font-weight:600;line-height:1.2}
+.st-tier b{display:block;font-size:16px;color:#fff}
+.st-tier span{display:block;margin-top:2px}
+.st-tier small{display:block;color:#8a8a8a;font-weight:500;font-size:10px;margin-top:2px}
+.st-tier em{display:block;font-style:normal;color:#bbb;font-size:11px;margin-top:2px}
+.st-tier.on{border:2px solid #fff;background:#1c1c1c;color:#fff}
+.st-live{display:flex;flex-direction:column;justify-content:center;padding-top:8px}
+.st-each{font-size:26px;font-weight:900}
+.st-line{font-size:18px;font-weight:800}
+.st-ful{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st-ful button{min-height:64px;background:#0d0d0d;color:#ccc;border:1px solid #2c2c2c;font-size:14px;line-height:1.25}
+.st-ful button.on{background:#fff;color:#000;border-color:#fff}
+.st-ful small{display:block;font-weight:500;opacity:.8;margin-top:3px}
+@media(min-width:720px){.st-tiers{grid-template-columns:repeat(6,1fr)}}
 </style><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VINYL WORKS">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"></head><body>
 <div class="hd"><img src="logo_white.png" alt="FORGED Design graphique"><div class="ap"><b>VINYL WORKS</b>CAD · NO TAX</div></div>
-<div class="tabs"><button id="tb_q" class="on" onclick="tab('q')">⚡ Quick</button><button id="tb_f" onclick="tab('f')">Full quote</button><button id="tb_i" onclick="tab('i')">🧾 Invoices</button></div>
+<div class="tabs"><button id="tb_q" class="on" onclick="tab('q')">⚡ Quick</button><button id="tb_f" onclick="tab('f')">Full quote</button><button id="tb_s" onclick="tab('s')">Stickers</button><button id="tb_i" onclick="tab('i')">🧾 Invoices</button></div>
 <div id="QQ">
 <div class="card"><b>DECAL</b>
 <label>Vinyl</label><div class="chip" id="qq_t"><button data-v="matte" onclick="qt(this)">Matte</button><button data-v="gloss" class="on" onclick="qt(this)">Gloss</button><button data-v="refl" onclick="qt(this)">Reflective</button></div>
@@ -118,6 +169,31 @@ input,select,textarea{border-color:#2c2c2c;border-radius:10px;background:#0d0d0d
 <div class="card" id="mgcardf"><b>🔒 YOUR PROFIT (only you see this)</b><div id="mgbf"></div></div>
 </div>
 <div id="INV" style="display:none"><div class="card"><b>INVOICES</b><div id="invhead"></div><div id="invl"></div></div></div>
+<div id="ST" style="display:none">
+<div class="card st-intro"><b>CUSTOM STICKERS</b>
+<details open><summary>How custom stickers work</summary>
+<p>Full-colour printed, laminated, contour-cut vinyl stickers. Prices are in CAD with no GST/QST (small supplier). Minimum order $25.</p></details>
+<details><summary>How to use this calculator</summary>
+<ol>
+<li>Upload a high-quality PNG file.</li>
+<li>Pick your size to preview how it looks with measurements.</li>
+<li>Choose your quantity — higher quantities unlock better per-sticker pricing.</li>
+<li>Add more designs if needed.</li>
+<li>Select pickup or delivery.</li>
+</ol></details></div>
+<div id="st_designs"></div>
+<button class="add" type="button" onclick="stAdd()">+ Add Another Custom Sticker</button>
+<div class="card" style="margin-top:12px"><b>PICKUP OR DELIVERY</b>
+<div class="st-ful">
+<button type="button" id="st_pick" class="on" onclick="stFulfill('pickup')">Local Pickup<small>Pierrefonds / Montréal — Free</small></button>
+<button type="button" id="st_del" onclick="stFulfill('delivery')">Delivery<small>Estimated ~5 business days</small></button>
+</div>
+<div class="hint">Exact shipping cost is confirmed on the final quote.</div>
+<div class="tog" style="margin-top:8px"><button type="button" class="sec" id="st_cardtog" onclick="stCard()" style="width:100%">Credit-card size reference</button></div>
+</div>
+<div class="card"><b>ORDER SUMMARY</b><div id="st_sum"></div>
+<button class="copy" type="button" style="width:100%;margin-top:10px" onclick="stCopy()">Copy Sticker Estimate</button></div>
+</div>
 <div class="bar"><div class="tot"><small>TOTAL</small><span id="total">$0</span></div><button class="copy" onclick="copyQuote()">Copy quote</button></div>
 <script>
 /*CALC-START*/
@@ -248,7 +324,7 @@ window.pdfQuote=()=>{const r=q(),{V,B}=items(r),c=state().c,T=terms(),inv=kind==
 /* ---- QUICK QUOTE ---- */
 const QC={matte:["matte black","matte white"],gloss:["gloss black","gloss white","yellow 021","king blue 049","silver grey 090","red 032"],refl:["reflective white","reflective black"]};
 let qT="gloss",qPM="interac";
-let fs=null,qx=null,cur="";window.tab=t=>{if(cur==="f"&&t!=="f")fs=state();if(cur==="q"&&t!=="q")qx=xget();if(t==="q"&&cur!=="q"&&cur)xset(qx||{});cur=t;$(t==="f"?"xs_f":"xs_q").appendChild($("xd"));$("QQ").style.display=t==="q"?"":"none";$("FQ").style.display=t==="f"?"":"none";$("INV").style.display=t==="i"?"":"none";$("tb_i").className=t==="i"?"on":"";if(t==="i")drawInv();curInv=null;invUI();$("tb_q").className=t==="q"?"on":"";$("tb_f").className=t==="f"?"on":"";localStorage.setItem("vw_tab",t);if(t==="q")qu();else if(fs)load(fs);else upd();scrollTo(0,0);};
+let fs=null,qx=null,cur="";window.tab=t=>{if(cur==="f"&&t!=="f")fs=state();if(cur==="q"&&t!=="q")qx=xget();if(t==="q"&&cur!=="q"&&cur)xset(qx||{});cur=t;$(t==="f"?"xs_f":"xs_q").appendChild($("xd"));$("QQ").style.display=t==="q"?"":"none";$("FQ").style.display=t==="f"?"":"none";$("INV").style.display=t==="i"?"":"none";if($("ST"))$("ST").style.display=t==="s"?"":"none";$("tb_i").className=t==="i"?"on":"";if(t==="i")drawInv();curInv=null;invUI();$("tb_q").className=t==="q"?"on":"";$("tb_f").className=t==="f"?"on":"";if($("tb_s"))$("tb_s").className=t==="s"?"on":"";localStorage.setItem("vw_tab",t);if(t==="s"){if(window.stickerShow)stickerShow();}else if(t==="q")qu();else if(fs)load(fs);else upd();if(window.stickerBar)stickerBar(t==="s");scrollTo(0,0);};
 const chip=(id,el)=>{[...$(id).children].forEach(b=>b.classList.toggle("on",b===el));};
 window.qt=el=>{chip("qq_t",el);qT=el.dataset.v;qcol();qu();};
 window.qp=el=>{chip("qq_pm",el);qPM=el.dataset.v;qu();};
@@ -259,7 +335,7 @@ function qsync(){L=[{w:$("qq_w").value,h:$("qq_h").value,qty:$("qq_q").value||1,
 window.qu=()=>{$("qq_tc").style.display=$("qq_tm").value==="custom"?"":"none";const c=qPM==="cash";$("qq_f").disabled=c;$("qq_f2").disabled=c;$("qq_f3").disabled=c;$("qq_cn").style.display=c?"":"none";
  qsync();const r=q(),x=r.lines[0];let h="";
  if(x&&x.L){h=`<div class="qq-price"><span>${x.q}× ${x.L}" billed · vinyl</span><span>${m(x.vinyl)}</span></div>`+(x.install?`<div class="qq-price"><span>Install</span><span>${m(x.install)}</span></div>`:"")+(x.labour?`<div class="qq-price"><span>Labour ${x.hrs} h</span><span>${m(x.labour)}</span></div>`:"")+(x.confirm?'<div class="note">⚠ above 100": confirm price</div>':"");}
- $("qq_p").innerHTML=`<div class="qq-price" style="margin-top:10px;border-top:1px solid var(--ln);padding-top:10px"><span>TOTAL</span><span class="qq-big">${m(r.total)}</span></div>`+h;$("total").textContent=m(r.total);drawProfit();};
+ $("qq_p").innerHTML=`<div class="qq-price" style="margin-top:10px;border-top:1px solid var(--ln);padding-top:10px"><span>TOTAL</span><span class="qq-big">${m(r.total)}</span></div>`+h;$("total").textContent=m(r.total);drawProfit();if(window.stickerBar&&cur==="s")stickerBar(true);};
 window.qCopy=()=>{qsync();copyQuote();};
 window.qPdf=k=>{if(k==="i"&&qPM==="cash")return alert("Cash: no invoice.");qsync();curId=null;setKind(k);pdfQuote();setKind("q");};
 const CK="vw_confirmed",getC=()=>{try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return []}};
@@ -346,6 +422,8 @@ window.jobDone=()=>{const a=getI(),x=a.find(y=>y.id===curInv);if(!x)return;if(!c
 drawSaved();
 let ok=false;const hm=location.hash.match(/^#q=(.+)$/);if(hm){try{ok=load(dec(hm[1]));}catch(e){alert("Couldn't open that quote link");}}
 if(!ok)addLine();fs=state();tab(ok?"f":(localStorage.getItem("vw_tab")||"q"));}
+</script><script src="stickers.js"></script><script>
+if((localStorage.getItem("vw_tab")||"q")==="s"&&!/^#q=/.test(location.hash)&&window.tab)tab("s");
 </script><div id="pv"></div><script>
 const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const ld=u=>new Promise((y,n)=>{if(document.querySelector('script[src="'+u+'"]'))return y();const e=document.createElement("script");e.src=u;e.onload=y;e.onerror=()=>n(new Error("load "+u));document.head.appendChild(e);});
